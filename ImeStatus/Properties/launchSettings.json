@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "ImeStatus (Package)": {
+      "commandName": "MsixPackage",
+      "doNotLaunchApp": true
+    },
+    "ImeStatus (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
