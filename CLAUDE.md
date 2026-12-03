@@ -24,6 +24,7 @@ PowerToys の Command Palette Dock に、今の IME がオンかオフかを「�
 ## 構成
 
 - `ImeStatus.sln` / `ImeStatus/`: Command Palette 拡張
+- `ImeProbe/`: IME の状態取得を確かめる検証用コンソールアプリ（ソリューションに含めない。`dotnet run --project ImeProbe`）
 - `.github/`: 雛形に付属する拡張開発のガイド（Dock バンドは `.github/skills/add-dock-band/SKILL.md`）
 
 ## 制約
