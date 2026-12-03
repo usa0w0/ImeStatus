@@ -12,7 +12,9 @@ PowerToys の Command Palette Dock に、今の IME がオンなら「あ」、�
 
 1. `ImeStatus.sln` を Visual Studio で開き、「ビルド > Deploy」を実行する
 2. Command Palette で `Reload` を実行して拡張を読み込み直す
-3. Dock に「IME Status」のバンドが出ていなければ、Dock に追加（ピン留め）する
+3. 表示したいモニターの Dock を編集モードにし、バンドの追加（Add band）で「IME Status」を選んで保存する
+
+コマンドの「Pin to Dock」で追加できるのはトップレベルの項目で、「あ」/「A」を表示するバンドではありません。Deploy の直後は、拡張の起動に十数秒かかることがあります。
 
 ## 仕組み
 
