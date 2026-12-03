@@ -19,6 +19,7 @@ internal sealed partial class ImeDockItem : ListItem, IDisposable
     private const string UnknownTitle = "?";
 
     private readonly CancellationTokenSource _stop = new();
+    private readonly Task _polling;
     private int _unknownReadings;
     private bool _disposed;
 
@@ -27,7 +28,7 @@ internal sealed partial class ImeDockItem : ListItem, IDisposable
     {
         Title = UnknownTitle;
         Refresh();
-        _ = PollAsync(_stop.Token);
+        _polling = PollAsync(_stop.Token);
     }
 
     public void Dispose()
@@ -39,6 +40,10 @@ internal sealed partial class ImeDockItem : ListItem, IDisposable
 
         _disposed = true;
         _stop.Cancel();
+
+        // Let a reading in progress finish so that no title update follows disposal.
+        // The wait is bounded because a title update calls into the host.
+        _polling.Wait(TimeSpan.FromSeconds(1));
         _stop.Dispose();
     }
 
