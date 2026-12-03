@@ -15,12 +15,14 @@ internal enum ImeOpenState
 /// <param name="FocusWindow">Window the IME was queried for.</param>
 /// <param name="ConversionMode">IME conversion mode flags, for diagnostics only.</param>
 /// <param name="Error">Why the state is unknown.</param>
+/// <param name="ConversionModeError">Win32 error of a failed conversion mode query.</param>
 internal readonly record struct ImeSnapshot(
     ImeOpenState State,
     uint ProcessId,
     nint FocusWindow,
     nint? ConversionMode,
-    string? Error);
+    string? Error,
+    int? ConversionModeError = null);
 
 /// <summary>Reads the IME state of another process through its default IME window.</summary>
 internal static partial class ImeStateReader
@@ -56,9 +58,9 @@ internal static partial class ImeStateReader
             return new(ImeOpenState.Unknown, processId, focus, null, $"SendMessageTimeout failed (error {error})");
         }
 
-        nint? conversionMode = TryQuery(imeWindow, IMC_GETCONVERSIONMODE, out nint mode, out _) ? mode : null;
+        bool hasMode = TryQuery(imeWindow, IMC_GETCONVERSIONMODE, out nint mode, out int modeError);
         ImeOpenState state = openStatus != 0 ? ImeOpenState.On : ImeOpenState.Off;
-        return new(state, processId, focus, conversionMode, null);
+        return new(state, processId, focus, hasMode ? mode : null, null, hasMode ? null : modeError);
     }
 
     public static unsafe string GetWindowClassName(nint window)

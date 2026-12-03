@@ -48,7 +48,9 @@ static string Describe(ImeSnapshot snapshot)
 
     string window = snapshot.FocusWindow == 0 ? "-" : ImeStateReader.GetWindowClassName(snapshot.FocusWindow);
     string detail = snapshot.Error
-        ?? (snapshot.ConversionMode is { } mode ? $"conv=0x{mode:X4}" : "conv=-");
+        ?? (snapshot.ConversionMode is { } mode
+            ? $"conv=0x{mode:X4}"
+            : $"conv=- (SendMessageTimeout failed, error {snapshot.ConversionModeError})");
 
     return $"{label}  {GetProcessName(snapshot.ProcessId)} / {window} / {detail}";
 }
