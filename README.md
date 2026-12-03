@@ -16,6 +16,25 @@ PowerToys の Command Palette Dock に、今の IME がオンなら「あ」、�
 
 コマンドの「Pin to Dock」で追加できるのはトップレベルの項目で、「あ」/「A」を表示するバンドではありません。Deploy の直後は、拡張の起動に十数秒かかることがあります。
 
+## 別の PC に入れる
+
+配布用のインストーラーはないため、入れる PC でもビルドして Deploy します（この手順は、別の PC では未確認です）。
+
+1. PowerToys を入れ、Command Palette と Dock を有効にする
+2. Visual Studio 2026（WinUI application development ワークロード）を入れ、Windows の開発者モードを有効にする
+3. リポジトリを取得する
+
+   ```powershell
+   git clone https://github.com/usa0w0/ImeStatus.git
+   ```
+
+4. `ImeStatus.sln` を開き、PC の CPU に合わせてプラットフォームを x64 か ARM64 にする
+5. 上の「使い方」の手順で Deploy、`Reload`、バンドの追加を行う
+
+Visual Studio の Deploy は、署名した MSIX ファイルをインストールするのではなく、ビルド出力の `bin\<プラットフォーム>\...\AppX` フォルダを開発モードのパッケージとして登録します。インストール先はこのフォルダのままなので（`Get-AppxPackage ImeStatus` の `InstallLocation` で確認できます）、Deploy 後にリポジトリを移動したり削除したりすると、拡張が動かなくなります。移動したときは、移動先でもう一度 Deploy してください。
+
+更新するときは、`git pull` のあとにもう一度 Deploy して `Reload` します。
+
 ## 仕組み
 
 150ms ごとに、前面ウィンドウのフォーカス先を `GetGUIThreadInfo` で調べ、その IME ウィンドウ（`ImmGetDefaultIMEWnd`）に `WM_IME_CONTROL` / `IMC_GETOPENSTATUS` を送ります。他のプロセスの IME 切り替えを通知で受け取る手段がないため、ポーリングしています。
