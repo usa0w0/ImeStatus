@@ -2,7 +2,7 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Globalization;
 using System.Text;
-using ImeProbe;
+using ImeStatus.Ime;
 
 const int PollingIntervalMilliseconds = 100;
 
@@ -23,7 +23,7 @@ try
 {
     do
     {
-        string line = Describe(ImeStateReader.Read());
+        string line = Describe(ImeStateReader.Read(includeConversionMode: true));
         if (line != previous)
         {
             previous = line;
