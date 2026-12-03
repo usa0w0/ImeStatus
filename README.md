@@ -31,7 +31,9 @@ PowerToys の Command Palette Dock に、今の IME がオンなら「あ」、�
 4. `ImeStatus.sln` を開き、PC の CPU に合わせてプラットフォームを x64 か ARM64 にする
 5. 上の「使い方」の手順で Deploy、`Reload`、バンドの追加を行う
 
-Deploy は、リポジトリ内の `bin` フォルダ以下にあるファイルをそのまま登録します。Deploy 後にフォルダを移動したり削除したりすると、拡張が動かなくなります。更新するときは、`git pull` のあとにもう一度 Deploy して `Reload` します。
+Visual Studio の Deploy は、署名した MSIX ファイルをインストールするのではなく、ビルド出力の `bin\<プラットフォーム>\...\AppX` フォルダを開発モードのパッケージとして登録します。インストール先はこのフォルダのままなので（`Get-AppxPackage ImeStatus` の `InstallLocation` で確認できます）、Deploy 後にリポジトリを移動したり削除したりすると、拡張が動かなくなります。移動したときは、移動先でもう一度 Deploy してください。
+
+更新するときは、`git pull` のあとにもう一度 Deploy して `Reload` します。
 
 ## 仕組み
 
