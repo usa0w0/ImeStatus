@@ -19,7 +19,7 @@ internal sealed partial class ImeStatusPage : ListPage
     public override IListItem[] GetItems()
     {
         return [
-            new ListItem(new NoOpCommand()) { Title = "TODO: Implement your extension here" }
+            new ListItem(new NoOpCommand()) { Title = "IME の状態は Dock の「IME Status」バンドに表示されます" }
         ];
     }
 }

@@ -1,6 +1,7 @@
 using System.Runtime.InteropServices;
 
-namespace ImeProbe;
+// Shared source: the extension compiles this file, and ImeProbe links to it.
+namespace ImeStatus.Ime;
 
 internal enum ImeOpenState
 {
@@ -33,7 +34,7 @@ internal static partial class ImeStateReader
     private const uint SMTO_ABORTIFHUNG = 0x0002;
     private const uint TimeoutMilliseconds = 100;
 
-    public static ImeSnapshot Read()
+    public static ImeSnapshot Read(bool includeConversionMode = false)
     {
         nint foreground = GetForegroundWindow();
         if (foreground == 0)
@@ -58,8 +59,13 @@ internal static partial class ImeStateReader
             return new(ImeOpenState.Unknown, processId, focus, null, $"SendMessageTimeout failed (error {error})");
         }
 
-        bool hasMode = TryQuery(imeWindow, IMC_GETCONVERSIONMODE, out nint mode, out int modeError);
         ImeOpenState state = openStatus != 0 ? ImeOpenState.On : ImeOpenState.Off;
+        if (!includeConversionMode)
+        {
+            return new(state, processId, focus, null, null);
+        }
+
+        bool hasMode = TryQuery(imeWindow, IMC_GETCONVERSIONMODE, out nint mode, out int modeError);
         return new(state, processId, focus, hasMode ? mode : null, null, hasMode ? null : modeError);
     }
 
